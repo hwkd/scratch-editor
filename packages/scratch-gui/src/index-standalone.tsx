@@ -21,6 +21,9 @@ export {default as LegacyCloudProvider} from './lib/cloud-provider';
 
 export {default as buildDefaultProject} from './lib/default-project';
 
+// fork: lets the page that hosts the editor fill menu bar slots and hide controls
+export {hostUi} from './custom/host-ui';
+
 // TODO: Better typing once ScratchGUI has types
 
 export type GUIProps = any; // ComponentPropsWithoutRef<typeof ScratchGUI>;

@@ -15,6 +15,7 @@ import useMenuNavigation from '../../hooks/use-menu-navigation';
 import sharedMessages from '../../lib/shared-messages';
 
 import {saveProjectAsCopy} from '../../reducers/project-state';
+import {useHostUi} from '../../custom/host-ui'; // fork: a hosting page can hide New and Load
 
 const fileMenu = defineMessage({
     id: 'gui.aria.fileMenu',
@@ -37,6 +38,7 @@ const FileMenu = ({
     depth
 }) => {
     const intl = useIntl();
+    const canReplaceProject = !useHostUi().hidden.includes('replaceProject'); // fork: host hides New and Load
 
     const {
         menuRef,
@@ -98,15 +100,17 @@ const FileMenu = ({
                 place={isRtl ? 'left' : 'right'}
                 onRequestClose={handleOnClose}
             >
-                <MenuSection>
-                    <MenuItem
-                        onClick={onClickNew}
-                        isDataMenuItem
-                        onParentKeyDown={handleKeyDownOpenMenu}
-                    >
-                        {newProjectMessage}
-                    </MenuItem>
-                </MenuSection>
+                {canReplaceProject && ( // fork: host hides New and Load
+                    <MenuSection>
+                        <MenuItem
+                            onClick={onClickNew}
+                            isDataMenuItem
+                            onParentKeyDown={handleKeyDownOpenMenu}
+                        >
+                            {newProjectMessage}
+                        </MenuItem>
+                    </MenuSection>
+                )}
                 {(canSave || canCreateCopy || canRemix) && (
                     <MenuSection>
                         {canSave && (
@@ -139,13 +143,15 @@ const FileMenu = ({
                     </MenuSection>
                 )}
                 <MenuSection>
-                    <MenuItem
-                        onClick={onStartSelectingFileUpload}
-                        isDataMenuItem
-                        onParentKeyDown={handleKeyDownOpenMenu}
-                    >
-                        {intl.formatMessage(sharedMessages.loadFromComputerTitle)}
-                    </MenuItem>
+                    {canReplaceProject && ( // fork: host hides New and Load
+                        <MenuItem
+                            onClick={onStartSelectingFileUpload}
+                            isDataMenuItem
+                            onParentKeyDown={handleKeyDownOpenMenu}
+                        >
+                            {intl.formatMessage(sharedMessages.loadFromComputerTitle)}
+                        </MenuItem>
+                    )}
                     <SB3Downloader>{(className, downloadProjectCallback) => (
                         <MenuItem
                             className={className}

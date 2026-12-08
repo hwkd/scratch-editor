@@ -156,6 +156,7 @@ const distStandaloneConfig = baseConfig.clone()
             'scratch-gui-standalone': path.join(__dirname, 'src/index-standalone.tsx')
         },
         output: {
+            publicPath: 'auto', // fork: a site can serve the standalone build from a folder such as /editor/
             path: path.resolve(__dirname, 'dist')
         }
     });

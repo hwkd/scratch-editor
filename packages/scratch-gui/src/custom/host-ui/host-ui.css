@@ -1,0 +1,6 @@
+/* Sits in the menu bar's row like one of its items; the host styles what it puts inside. */
+.slot {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}

@@ -66,8 +66,10 @@ import remixIcon from './icon--remix.svg';
 import dropdownCaret from './dropdown-caret.svg';
 import debugIcon from '../debug-modal/icons/icon--debug.svg';
 
-import scratchLogo from './scratch-logo.svg';
-import scratchLogoAndroid from './scratch-logo-android.svg';
+// fork: product logo and name instead of the Scratch trademarks; Video menu button
+import {BRAND_LOGO as scratchLogo, BRAND_LOGO as scratchLogoAndroid, BRAND_NAME} from '../../custom/brand/brand.js';
+import {YouTubeMenuButton} from '../../custom/youtube-panel';
+import {HostSlot, hostUi} from '../../custom/host-ui'; // fork: slots a hosting page fills, controls it hides
 import ninetiesLogo from './nineties_logo.svg';
 import catLogo from './cat_logo.svg';
 import prehistoricLogo from './prehistoric-logo.svg';
@@ -357,7 +359,7 @@ class MenuBar extends React.Component {
                         >
                             <img
                                 id="logo_img"
-                                alt="Scratch"
+                                alt={BRAND_NAME /* fork */}
                                 className={classNames(styles.scratchLogo, {
                                     [styles.clickable]: typeof this.props.onClickLogo !== 'undefined'
                                 })}
@@ -365,6 +367,7 @@ class MenuBar extends React.Component {
                                 src={getScratchLogo(this.props.platform)}
                             />
                         </button>
+                        <HostSlot name="menu-start" />{/* fork: host slot */}
                         {(this.props.canChangeColorMode || this.props.canChangeLanguage || this.props.canChangeTheme) &&
                         (<SettingsMenu
                             canChangeLanguage={this.props.canChangeLanguage}
@@ -478,8 +481,13 @@ class MenuBar extends React.Component {
                             </MenuBarItemTooltip>
                         ) : [])}
                     </div>
-                    <Divider className={classNames(styles.divider)} />
-                    <div className={styles.fileGroup}>
+                    {!hostUi.hides('helpButtons') && ( // fork: the divider belongs to the hidden group
+                        <Divider className={classNames(styles.divider)} />
+                    )}
+                    <div
+                        className={styles.fileGroup}
+                        style={hostUi.hides('helpButtons') ? {display: 'none'} : null /* fork: host hides this */}
+                    >
                         <button
                             aria-label={this.props.intl.formatMessage(ariaMessages.tutorials)}
                             className={
@@ -495,6 +503,11 @@ class MenuBar extends React.Component {
                                 <FormattedMessage {...ariaMessages.tutorials} />
                             </span>
                         </button>
+                        <YouTubeMenuButton /* fork */
+                            className={classNames(styles.menuBarItem, styles.noOffset, styles.hoverable)}
+                            iconClassName={styles.helpIcon}
+                            labelClassName={styles.tutorialsLabel}
+                        />
                         <button
                             aria-label={this.props.intl.formatMessage(ariaMessages.debug)}
                             className={classNames(styles.menuBarItem, styles.noOffset, styles.hoverable)}
@@ -509,6 +522,7 @@ class MenuBar extends React.Component {
                             </span>
                         </button>
                     </div>
+                    <HostSlot name="menu-center" />{/* fork: host slot */}
                 </div>
 
                 {/* show the proper UI in the account menu, given whether the user is
@@ -532,6 +546,7 @@ class MenuBar extends React.Component {
                             )}</SB3Downloader>
                         )}
                     </div>
+                    <HostSlot name="menu-end" />{/* fork: host slot */}
 
                     {menuOpts.canHaveSession ? (
                         this.props.username ? (

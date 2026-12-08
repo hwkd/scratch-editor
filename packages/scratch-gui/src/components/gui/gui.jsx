@@ -27,6 +27,7 @@ import ExtensionsButton from '../extension-button/extension-button.jsx';
 import WebGlModal from '../../containers/webgl-modal.jsx';
 import TipsLibrary from '../../containers/tips-library.jsx';
 import Cards from '../../containers/cards.jsx';
+import {YouTubePanel} from '../../custom/youtube-panel'; // fork: floating YouTube panel
 import Alerts from '../../containers/alerts.jsx';
 import DragLayer from '../../containers/drag-layer.jsx';
 import ConnectionModal from '../../containers/connection-modal.jsx';
@@ -306,6 +307,7 @@ const GUIComponent = props => {
                     {cardsVisible ? (
                         <Cards />
                     ) : null}
+                    <YouTubePanel />{/* fork: floating YouTube panel */}
                     {alertsVisible ? (
                         <Alerts className={styles.alertsContainer} />
                     ) : null}
